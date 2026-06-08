@@ -34,6 +34,7 @@ technova/
 5. Cliquez **Connect → Drivers** → copiez l'URI de connexion :
    ```
    mongodb+srv://<user>:<password>@cluster0.xxxxx.mongodb.net/technova
+   mongodb+srv://MatchPlay:<db_password>@matchplay.g2khj4u.mongodb.net/
    ```
 
 ---
@@ -50,7 +51,7 @@ technova/
 5. Dans **Environment Variables**, ajoutez :
    ```
    MONGO_URI = mongodb+srv://...   ← votre URI Atlas
-   CLIENT_URL = https://votre-username.github.io
+   CLIENT_URL = https://medaminebensalem.github.io
    PORT = 5000
    ```
 6. Cliquez **Deploy** → notez l'URL (ex: `https://technova-api.onrender.com`)

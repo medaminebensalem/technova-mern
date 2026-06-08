@@ -5,6 +5,7 @@ require('dotenv').config();
 
 const productRoutes = require('./routes/products');
 const cartRoutes = require('./routes/cart');
+const reportBug = require('./utils/bugReporter');
 
 const app = express();
 
@@ -21,6 +22,12 @@ app.use('/api/cart', cartRoutes);
 
 app.get('/', (req, res) => res.json({ message: '🚀 TechNova API is running' }));
 
+
+// Global error handler — toujours en dernier
+app.use(async (err, req, res, next) => {
+  await reportBug(err, req);
+  res.status(500).json({ message: 'Internal Server Error' });
+});
 // ── MongoDB Connection ──
 mongoose
   .connect(process.env.MONGO_URI)
